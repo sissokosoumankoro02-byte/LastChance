@@ -208,6 +208,28 @@ input[type=range]{width:100%;accent-color:var(--ok);min-height:28px}
 .res .you dd{color:var(--ok)}
 .calc .fine{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted);max-width:80ch}
 
+/* ---------- Tarifs ---------- */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mode{border:1.5px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);display:grid;gap:10px;align-content:start}
+.mode.rec{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.mode h3{font:800 24px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.mode p{margin:0;color:var(--muted)}
+.mode .badge{justify-self:start;font-size:13px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:99px;padding:3px 10px}
+.mode .badge.n{color:var(--muted);background:var(--panel)}
+.mode dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}
+.mode dt{color:var(--muted)}.mode dd{margin:0;font-weight:600}
+.ex{margin-top:clamp(32px,5vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ex h3{font:800 clamp(22px,2.4vw,28px)/1.1 Archivo,sans-serif;margin:0 0 8px}
+.ex p{margin:0 0 10px;color:var(--muted);max-width:46ch}
+.extab{width:100%;border-collapse:collapse;font-size:16px}
+.extab th,.extab td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.extab th:first-child,.extab td:first-child{text-align:left;color:var(--muted);font-weight:500}
+.extab thead th{font:700 15px Archivo,sans-serif;color:var(--ink)}
+.extab tr.you td{color:var(--ok);font-weight:700}
+.noloss{margin:clamp(28px,4vw,40px) 0 0;border-left:4px solid var(--ok);padding:4px 0 4px 16px;max-width:70ch}
+.noloss b{font:700 18px Archivo,sans-serif;display:block;margin-bottom:2px}
+.noloss span{color:var(--muted)}
+
 /* ---------- Installation ---------- */
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .opt{border:1.5px solid var(--ink);border-radius:20px;padding:clamp(20px,3vw,30px);display:grid;gap:12px;align-content:start}
@@ -294,8 +316,11 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
   .h-stack{max-width:560px;padding:84px 0 48px}
   .acct{justify-self:start}
 }
+@media(max-width:860px){.ex{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
-  .probs,.flow,.checks,.opts,.slist{grid-template-columns:minmax(0,1fr)}
+  .probs,.flow,.checks,.opts,.slist,.modes{grid-template-columns:minmax(0,1fr)}
+  .extab{font-size:14px}.extab th,.extab td{padding:10px 6px}
+  .mode dl{grid-template-columns:minmax(0,1fr);gap:0}.mode dd{margin-bottom:10px}
   .flow::before{left:20px;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed var(--line)}
   .flow li{padding-left:58px}.flow .n{position:absolute;left:0;top:0}
   .tk.void{transform:none}
@@ -319,7 +344,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
   <div class="wrap">
     <a class="logo" href="#"><span class="chk">✓</span> Last Chance</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#demo">Démo</a><a href="#avantages">Avantages</a><a href="#installation">Installation</a><a href="#securite">Sécurité</a>
+      <a href="#demo">Démo</a><a href="#avantages">Avantages</a><a href="#tarifs">Tarifs</a><a href="#installation">Installation</a><a href="#securite">Sécurité</a>
     </nav>
     <a class="rdv" href="#contact">Prendre rendez-vous</a>
   </div>
@@ -370,7 +395,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
 <section class="sec demo" id="demo">
   <div class="wrap">
     <h2 class="st">Testez une revente de A à Z</h2>
-    <p class="intro">Vous jouez le vendeur, l'acheteur, puis le contrôle à l'entrée. Essayez aussi de tricher : faux billet, prix abusif, double vente, panne de la billetterie. À l'étape 4, vous suivez tout depuis votre espace organisateur, et vous changez les règles.</p>
+    <p class="intro">Vous jouez le vendeur, l'acheteur, puis le contrôle à l'entrée. Essayez aussi de tricher : faux billet, prix abusif, double vente, panne de la billetterie. À l'étape 4, vous suivez tout depuis votre espace organisateur : vous changez les règles et vous choisissez qui encaisse l'argent.</p>
     <p class="sim">Simulation : aucun paiement réel, billets et noms d'exemple</p>
     <div class="grid">
       <section class="stage" id="stage" aria-live="polite"></section>
@@ -387,7 +412,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
         <section class="log"><h3>Ce que fait le système</h3><ol id="log"></ol></section>
       </div>
     </div>
-    <p class="foot">Le vrai système fait exactement ces étapes : vérification et blocage chez l'organisateur, paiement bloqué puis encaissé après la réémission, versements automatiques. Frais d'exemple : 5 % payés par l'acheteur, 5 % par le vendeur, dont 30 % pour l'organisateur. Chaque organisateur choisit son prix maximum, du prix d'origine jusqu'à +50 %. Pour un événement subventionné par l'État ou une collectivité, la loi impose le prix d'origine maximum.</p>
+    <p class="foot">Le vrai système fait exactement ces étapes : vérification et blocage chez l'organisateur, paiement bloqué puis encaissé après la réémission, remboursement ou versement du vendeur. Frais quand la billetterie encaisse : 5 % + 0,99 € pour l'acheteur, 5 % pour le vendeur. Quand Last Chance encaisse : 5 % + 1,49 € et 5 % + 0,99 €. L'organisateur touche 30 % des frais en pourcentage, hors TVA. Chaque organisateur choisit son prix maximum, du prix d'origine jusqu'à +50 %. Pour un événement subventionné par l'État ou une collectivité, la loi impose le prix d'origine maximum.</p>
   </div>
 </section>
 
@@ -396,11 +421,11 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
     <div>
       <h2 class="st">Ce que vous y gagnez</h2>
       <p class="intro" style="margin-bottom:0">La revente existe déjà autour de vos événements. Last Chance la ramène chez vous, avec vos règles.</p>
-      <p class="free">Rien à payer : le service se finance avec les frais de revente, et vous en touchez 30 %.</p>
+      <p class="free">Rien à payer : ce sont les fans qui paient les frais de revente, et vous en touchez 30 %.</p>
     </div>
     <ul class="checks">
       <li><span class="ck">✓</span><div><h3>Zéro faux billet à l'entrée</h3><p>Chaque place revendue sort de votre billetterie, au nom de la personne qui entre.</p></div></li>
-      <li><span class="ck">✓</span><div><h3>Une part de chaque revente</h3><p>30 % des frais de service vous reviennent, versés automatiquement.</p></div></li>
+      <li><span class="ck">✓</span><div><h3>Une part de chaque revente</h3><p>30 % des frais en pourcentage, hors TVA : gardés par votre billetterie, ou versés par virement.</p></div></li>
       <li><span class="ck">✓</span><div><h3>Vos règles</h3><p>Prix maximum, ouverture et fermeture de la revente : vous décidez, et vous changez d'avis quand vous voulez.</p></div></li>
       <li><span class="ck">✓</span><div><h3>Une salle pleine</h3><p>Liste d'attente : chaque place libérée part au premier fan inscrit, au lieu de rester vide.</p></div></li>
       <li><span class="ck">✓</span><div><h3>Vos vrais spectateurs</h3><p>Le nom de la personne qui vient vraiment est sur chaque billet.</p></div></li>
@@ -409,9 +434,41 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
   </div>
 </section>
 
+<section class="sec" id="tarifs" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="st">Tarifs et paiement</h2>
+    <p class="intro">Rien à payer pour vous : les fans paient les frais de revente, et vous en touchez une part. Vous choisissez qui encaisse l'argent.</p>
+    <div class="modes">
+      <div class="mode rec">
+        <span class="badge">Recommandé</span>
+        <h3>Votre billetterie encaisse</h3>
+        <p>L'acheteur paie sur votre billetterie, le vendeur est remboursé sur sa carte. L'argent ne passe jamais par Last Chance : chaque mois, un relevé indique les frais à nous reverser.</p>
+        <dl><dt>Frais acheteur</dt><dd id="g-t-b"></dd><dt>Frais vendeur</dt><dd id="g-t-s"></dd><dt>Votre part</dt><dd>30 % des frais en %, hors TVA</dd><dt>Revente possible</dt><dd id="g-t-min"></dd><dt>Vendeur payé</dt><dd>dès que le nouveau billet est émis</dd></dl>
+      </div>
+      <div class="mode">
+        <span class="badge n">Pour démarrer sans rien brancher</span>
+        <h3>Last Chance encaisse</h3>
+        <p>Le paiement passe par Stripe. Votre part vous est versée par virement. C'est aussi le mode utilisé sans développeur, avec l'import de vos billets.</p>
+        <dl><dt>Frais acheteur</dt><dd id="g-d-b"></dd><dt>Frais vendeur</dt><dd id="g-d-s"></dd><dt>Votre part</dt><dd>30 % des frais en %, hors TVA</dd><dt>Revente possible</dt><dd id="g-d-min"></dd><dt>Vendeur payé</dt><dd>le lendemain du concert</dd></dl>
+      </div>
+    </div>
+    <div class="ex">
+      <div>
+        <h3>Exemple : une place revendue 45 €</h3>
+        <p>Les mêmes montants que dans la démo. Le prix de revente reste sous le maximum que vous avez fixé.</p>
+      </div>
+      <table class="extab" aria-label="Répartition d'une revente à 45 €">
+        <thead><tr><th></th><th>Votre billetterie encaisse</th><th>Last Chance encaisse</th></tr></thead>
+        <tbody id="tarif-ex"></tbody>
+      </table>
+    </div>
+    <p class="noloss"><b>Aucune revente à perte</b><span>Last Chance paie la TVA et les frais bancaires sur sa part. Une revente trop petite pour couvrir ces frais est refusée automatiquement : le service reste viable, sans frais cachés.</span></p>
+  </div>
+</section>
+
 <section class="sec" style="padding-top:0">
   <div class="wrap">
-    <h2 class="st">Ce que ça donne sur votre événement</h2>
+    <h2 class="st">Ce que ça vous rapporte</h2>
     <p class="intro">Entrez vos chiffres. Le calcul se met à jour tout de suite.</p>
     <div class="calc">
       <div class="ins">
@@ -424,7 +481,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
         <div><dt>Montant revendu sans arnaque possible</dt><dd id="r-volume"></dd></div>
         <div class="you"><dt>Votre part</dt><dd id="r-you"></dd></div>
       </dl>
-      <p class="fine">Estimation avec les frais d'exemple : 5 % payés par l'acheteur et 5 % par le vendeur, dont 30 % reversés à l'organisateur. La part de places revendues dépend de l'événement : elle est souvent plus forte quand c'est complet.</p>
+      <p class="fine">Votre part : 30 % des frais en pourcentage (5 % payés par l'acheteur, 5 % par le vendeur), hors TVA, quel que soit le mode de paiement. Rien à payer de votre côté. La part de places revendues dépend de l'événement : elle est souvent plus forte quand c'est complet.</p>
     </div>
   </div>
 </section>
@@ -438,13 +495,13 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
         <span class="who">Si vous avez un prestataire ou un développeur</span>
         <h3>Branché sur votre billetterie</h3>
         <p>On fournit un connecteur prêt à l'emploi. Il s'installe à côté de votre billetterie, sans la modifier.</p>
-        <ul><li>Vérification et blocage des billets en direct</li><li>Réémission automatique au nom de l'acheteur</li><li>Liste de contrôle toujours à jour</li></ul>
+        <ul><li>Vérification et blocage des billets en direct</li><li>Réémission automatique au nom de l'acheteur</li><li>Liste de contrôle toujours à jour</li><li>En option : votre billetterie encaisse elle-même</li></ul>
       </div>
       <div class="opt">
         <span class="who">Si vous n'avez personne de technique</span>
         <h3>Sans développeur</h3>
         <p>Vous importez la liste de vos billets (l'export CSV de votre billetterie). Avant l'événement, vous récupérez la liste de contrôle mise à jour.</p>
-        <ul><li>Aucune installation</li><li>Prêt en quelques minutes</li><li>Mêmes protections contre la fraude</li></ul>
+        <ul><li>Aucune installation</li><li>Prêt en quelques minutes</li><li>Mêmes protections contre la fraude</li><li>Paiement par Last Chance, votre part par virement</li></ul>
       </div>
     </div>
     <div class="wprev">
@@ -465,7 +522,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
         </div>
       </div>
     </div>
-    <p class="partners">Vous êtes une billetterie ? Proposez la revente officielle à tous vos organisateurs, avec un seul branchement.</p>
+    <p class="partners">Vous êtes une billetterie ? Proposez la revente officielle à tous vos organisateurs avec un seul branchement. L'argent reste chez vous, et le partage des frais se fixe ensemble.</p>
   </div>
 </section>
 
@@ -478,7 +535,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
         <dl class="slist">
           <div><dt>Revente légale</dt><dd>La loi interdit de revendre des billets de façon habituelle sans l'accord de l'organisateur (article 313-6-2 du Code pénal). Ici, c'est vous qui l'autorisez.</dd></div>
           <div><dt>Paiement par Stripe</dt><dd>Aucun numéro de carte ne passe par Last Chance. L'acheteur n'est débité que si son billet est émis.</dd></div>
-          <div><dt>Vendeurs vérifiés</dt><dd>Identité contrôlée avant la première vente. Trois faux billets, et le compte est bloqué.</dd></div>
+          <div><dt>Vendeurs vérifiés</dt><dd>Identité contrôlée avant la première vente quand Last Chance paie le vendeur. Trois faux billets, et le compte est bloqué.</dd></div>
           <div><dt>Comptes protégés</dt><dd>Mots de passe de 10 caractères minimum, blocage après 5 essais ratés, données sensibles chiffrées.</dd></div>
           <div><dt>Échanges signés</dt><dd>Chaque échange avec votre billetterie est signé et ne peut être utilisé qu'une fois.</dd></div>
           <div><dt>RGPD</dt><dd>Chacun télécharge ou supprime ses données en un clic. Les anciennes données s'effacent seules. Aucun cookie publicitaire.</dd></div>
@@ -498,10 +555,24 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
   </div>
 </section>
 
+<section class="sec" id="feuille-de-route" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="st">Où on va</h2>
+    <p class="intro">D'abord quelques organisateurs et une billetterie partenaire en France, puis les pays voisins, puis l'international.</p>
+    <ol class="flow">
+      <li><span class="n">1</span><h3>2027 : la France</h3><p>Premiers organisateurs, et une billetterie partenaire pour la saison des festivals.</p></li>
+      <li><span class="n">2</span><h3>2028 : Belgique et Suisse</h3><p>Même langue. Les règles de prix de chaque pays sont appliquées automatiquement.</p></li>
+      <li><span class="n">3</span><h3>2029 : l'international</h3><p>Les billetteries d'autres pays, avec des frais dans leur monnaie.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap"><div class="faq">
     <h2 class="st">Vos questions</h2>
-    <details><summary>Combien ça coûte ?</summary><p>Rien. Le service se finance avec les frais de revente payés par les fans, et vous en touchez 30 %.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>Rien. Les frais de revente sont payés par les fans, et vous en touchez 30 % (de la partie en pourcentage, hors TVA). Le détail est dans « Tarifs et paiement ».</p></details>
+    <details><summary>Qui encaisse l'argent ?</summary><p>Au choix. Votre billetterie : l'argent ne passe pas par nous, et un relevé mensuel indique nos frais à reverser. Ou Last Chance, via Stripe : votre part vous est versée par virement.</p></details>
+    <details><summary>Quand le vendeur est-il payé ?</summary><p>Si votre billetterie encaisse, il est remboursé sur sa carte dès que le nouveau billet est émis. Si Last Chance encaisse, il est payé en une fois, le lendemain du concert.</p></details>
     <details><summary>Est-ce que je garde le contrôle ?</summary><p>Oui. Vous fixez le prix maximum, du prix d'origine jusqu'à +50 %. Vous ouvrez et fermez la revente quand vous voulez, événement par événement.</p></details>
     <details><summary>Mes scanners à l'entrée changent ?</summary><p>Non. Le nouveau billet est un vrai billet de votre billetterie. L'ancien est annulé chez vous, donc refusé à l'entrée comme n'importe quel billet annulé.</p></details>
     <details><summary>Et si ma billetterie tombe en panne pendant une revente ?</summary><p>Last Chance réessaie automatiquement. Si le nouveau billet ne peut pas être émis, l'acheteur n'est pas débité et le vendeur garde sa place.</p></details>
@@ -540,7 +611,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
   <p><strong>Éditeur :</strong> Last Chance, projet porté par Soumankoro (société en cours de création).<br>Contact : <a href="mailto:sissokosoumankoro02@gmail.com">sissokosoumankoro02@gmail.com</a>, 07 52 57 62 41.</p>
   <p><strong>Hébergement de cette page :</strong> GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
   <p><strong>Cette page est une démonstration.</strong> Les événements, billets, noms et montants sont des exemples. Aucun paiement n'est réalisé.</p>
-  <p><strong>Paiements dans le service :</strong> traités par Stripe. Last Chance ne voit et ne stocke jamais les numéros de carte.</p>
+  <p><strong>Paiements dans le service :</strong> encaissés par la billetterie de l'organisateur, ou par Stripe. Last Chance ne voit et ne stocke jamais les numéros de carte.</p>
 </dialog>
 
 <dialog id="d-privacy" aria-labelledby="d-privacy-t">
@@ -552,7 +623,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
   <ul>
     <li><strong>Ce qui est collecté :</strong> le compte (nom, e-mail, mot de passe chiffré), les billets, annonces et commandes, le résultat de la vérification d'identité des vendeurs (faite par Stripe), et les journaux de sécurité.</li>
     <li><strong>Pourquoi :</strong> vérifier les billets, les réémettre au nom de l'acheteur, payer le vendeur et protéger les comptes.</li>
-    <li><strong>Avec qui :</strong> l'organisateur de l'événement (pour émettre le billet) et Stripe (paiement). Rien n'est vendu ni utilisé pour de la publicité.</li>
+    <li><strong>Avec qui :</strong> l'organisateur de l'événement (pour émettre le billet), et selon le cas sa billetterie ou Stripe (paiement). Rien n'est vendu ni utilisé pour de la publicité.</li>
     <li><strong>Combien de temps :</strong> le compte jusqu'à sa suppression, les journaux de sécurité 13 mois, les notifications 12 mois. Les commandes sont gardées 10 ans pour la comptabilité, sans lien avec la personne si elle supprime son compte.</li>
     <li><strong>Vos droits :</strong> télécharger ou supprimer vos données depuis votre compte. Pour toute autre demande : <a href="mailto:sissokosoumankoro02@gmail.com">sissokosoumankoro02@gmail.com</a>. Vous pouvez aussi saisir la CNIL.</li>
   </ul>
@@ -566,7 +637,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
     <li><strong>Le service :</strong> revendre et acheter des places pour des événements dont l'organisateur a autorisé la revente.</li>
     <li><strong>Billets vérifiés :</strong> chaque billet est vérifié par l'organisateur. À l'achat, l'ancien billet est annulé et un nouveau est émis au nom de l'acheteur.</li>
     <li><strong>Prix plafonné :</strong> le prix de revente ne peut pas dépasser le maximum fixé par l'organisateur, ni le prix d'origine pour un événement subventionné.</li>
-    <li><strong>Paiement :</strong> l'acheteur n'est débité que si son billet est émis. Le vendeur est payé après l'émission, moins les frais affichés.</li>
+    <li><strong>Paiement :</strong> l'acheteur n'est débité que si son billet est émis. Le vendeur reçoit le prix moins les frais affichés : remboursé par la billetterie de l'organisateur, ou payé par Last Chance le lendemain de l'événement.</li>
     <li><strong>Vendeurs :</strong> identité vérifiée obligatoire. Proposer un faux billet entraîne la suspension du compte.</li>
     <li><strong>Particuliers uniquement :</strong> le service est réservé aux personnes qui ne peuvent plus assister à un événement.</li>
     <li><strong>Annulation :</strong> si l'événement est annulé, les annonces sont retirées et les achats en cours annulés.</li>
@@ -577,6 +648,12 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
 {
 const EVENT = { name: 'Paris Rap Live 2027', where: 'Paris La Défense Arena · sam.\u00a019\u00a0juin\u00a02027 · 20\u00a0h', org: 'Paris Rap Live' };
 const BUYER = 'Moussa Diallo';
+// Grille tarifaire (identique à la plateforme) : dépend de qui encaisse l'argent
+const ORG_SHARE = 30, VAT = 20;
+const PRICING = {
+  ticketing: { bp: 5, bf: 99, sp: 5, sf: 0, min: 100 },
+  direct: { bp: 5, bf: 149, sp: 5, sf: 99, min: 2000 },
+};
 const SEED = () => ({
   'RAP2027-0003': { cat: 'Gradin', seat: 'Bloc C · Rang 4 · Pl. 12', face: 6200, holder: 'Karim Benali', status: 'valid' },
   'RAP2027-0004': { cat: 'Carré Or', seat: 'Placement libre', face: 9900, holder: 'Léa Martin', status: 'valid' },
@@ -589,14 +666,19 @@ const capLabel = () => (effPct() ? `prix d'origine +${effPct()} %` : 'prix d\'or
 const pl = (n, one, many) => `${n} ${n > 1 ? many : one}`;
 const reset = () => {
   S = { tab: 'sell', db: SEED(), fake: 0, blocked: false, checked: null, listing: null, order: null, outage: false, gate: null, log: [],
-        rules: { open: true, capPct: 20, subsidized: false }, stats: { price: 0, dup: 0, gateOk: 0, gateBad: 0, sales: 0, cut: 0 } };
+        rules: { open: true, capPct: 20, subsidized: false, mode: 'ticketing' }, stats: { price: 0, dup: 0, gateOk: 0, gateBad: 0, sales: 0, cut: 0, lc: 0 } };
   S.focus = 'RAP2027-0003';
   add('Billetterie', 'Billets du vendeur émis par l\'organisateur : RAP2027-0003, RAP2027-0004.', '');
 };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const eur = (c) => (c / 100).toFixed(2).replace('.', ',') + ' €';
+const eur = (c) => (c / 100).toFixed(2).replace('.', ',') + '\u00a0€';
 const norm = (c) => String(c || '').replace(/\s+/g, '').toUpperCase();
-const fees = (p) => { const b = Math.round(p * .05), s = Math.round(p * .05), o = Math.round((b + s) * .3); return { b, s, o, total: p + b, net: p - s, platform: b + s - o }; };
+// Frais d'une revente : l'organisateur touche 30 % de la partie en pourcentage, hors TVA
+const feesFor = (p, mode) => { const g = PRICING[mode], bp = Math.round(p * g.bp / 100), sp = Math.round(p * g.sp / 100), b = bp + g.bf, s = sp + g.sf, o = Math.round((bp + sp) / (1 + VAT / 100) * ORG_SHARE / 100); return { b, s, o, total: p + b, net: p - s, platform: b + s - o }; };
+const fees = (p) => feesFor(p, S.rules.mode);
+const grid = () => PRICING[S.rules.mode];
+const feeTxt = (pct, fixed) => `${pct}\u00a0%${fixed ? ` + ${eur(fixed)}` : ''}`;
+const isTicketing = () => S.rules.mode === 'ticketing';
 function add(who, text, kind) { S.log.unshift({ who, text, kind }); }
 
 function qr(code) {
@@ -660,11 +742,12 @@ function sellPanel() {
   if (!S.rules.open) return `<h2>Revente fermée</h2><div class="msg bad">${esc(EVENT.org)} a fermé la revente pour cet événement : aucune nouvelle annonce possible.</div><button class="btn ghost" data-tab="org">La rouvrir depuis votre espace</button>`;
   if (S.checked) {
     const t = S.db[S.checked], cap = capOf(t), e = effPct();
-    const start = Math.min(Math.round(t.face * 1.1), cap);
+    const start = Math.min(Math.max(Math.round(t.face * 1.1), grid().min), cap);
     return `<h2>Choisis ton prix</h2><div class="msg ok">Billet reconnu par ${esc(EVENT.org)}. Prix d'origine (donné par la billetterie) : ${eur(t.face)}. ${e ? `L'organisateur autorise jusqu'à +${e} % : ${eur(cap)} maximum.` : `L'organisateur n'autorise aucun bénéfice : ${eur(cap)} maximum.`}</div>
       <label for="price">Prix de vente (€)<input type="text" id="price" inputmode="decimal" value="${(start / 100).toFixed(2).replace('.', ',')}"></label>
       <p class="gain" id="gain"></p>
       <div class="chips"><button data-price="${t.face}">Prix d'origine</button>${e >= 10 ? `<button data-price="${Math.round(t.face * 1.1)}">+10 %</button>` : ''}${e ? `<button data-price="${cap}">Maximum (+${e} %)</button>` : ''}<button data-price="${t.face * 2}">Le double (refusé)</button></div>
+      <p class="muted" style="font-size:14px">Frais vendeur : ${feeTxt(grid().sp, grid().sf)}. ${isTicketing() ? `Tu es remboursé par ${esc(EVENT.org)} sur ta carte dès que la place est revendue.` : 'Tu es payé le lendemain du concert.'}</p>
       <button class="btn" data-act="publish">Publier l'annonce</button>`;
   }
   return `<h2>Revendre un billet</h2><p class="muted">Saisis le numéro sous le QR code. Il est vérifié en direct dans la billetterie de l'organisateur.</p>
@@ -682,7 +765,7 @@ function buyPanel() {
   if (!o || o.status === 'fail' && o.retry) {
     return `<h2>Acheter cette place</h2><p class="muted">${esc(BUYER)} a cliqué sur le lien du vendeur.</p>${sum}
       <label class="toggle"><input type="checkbox" id="outage" ${S.outage ? 'checked' : ''}> Simuler une panne de la billetterie</label>
-      <button class="btn" data-act="buy">Payer ${eur(f.total)}</button><p class="muted" style="font-size:14px">L'argent est bloqué, pas encaissé, tant que le nouveau billet n'est pas émis.</p>`;
+      <button class="btn" data-act="buy">Payer ${eur(f.total)}</button><p class="muted" style="font-size:14px">${isTicketing() ? `Paiement sur la billetterie officielle de ${esc(EVENT.org)}.` : 'Paiement sécurisé par Stripe.'} L'argent est bloqué, pas encaissé, tant que le nouveau billet n'est pas émis.</p>`;
   }
   const steps = o.steps.map((s) => `<li class="${s.st}"><span class="dot">${s.st === 'done' ? '✓' : s.st === 'fail' ? '✕' : ''}</span><span>${esc(s.text)}</span></li>`).join('');
   if (o.status === 'run') return `<h2>Achat en cours</h2><ol class="steps">${steps}</ol>`;
@@ -691,7 +774,8 @@ function buyPanel() {
   const bar = (label, v, cls) => `<div class="bar"><span>${label}</span><i class="${cls}" style="width:${Math.max(3, v / max * 100)}%"></i><b>${eur(v)}</b></div>`;
   return `<h2>Billet émis</h2><ol class="steps">${steps}</ol>
     <p class="muted">Où vont les ${eur(f.total)} payés :</p>
-    <div class="split">${bar('Vendeur', f.net, '')}${bar('Organisateur', f.o, 'o')}${bar('Plateforme', f.platform, 'p')}</div>
+    <div class="split">${bar('Vendeur', f.net, '')}${bar('Organisateur', f.o, 'o')}${bar('Last Chance', f.platform, 'p')}</div>
+    <p class="muted" style="font-size:13px">Last Chance paie la TVA et les frais bancaires sur sa part.</p>
     <button class="btn" data-tab="door">Aller à l'entrée du concert</button>`;
 }
 
@@ -717,6 +801,11 @@ function orgPanel() {
       <div><b>${blocked}</b><span>${blocked > 1 ? 'fraudes bloquées' : 'fraude bloquée'}</span></div>
       <div><b>${st.gateOk}</b><span>${st.gateOk > 1 ? 'entrées validées' : 'entrée validée'}</span></div>
     </div>
+    <p class="muted" style="font-size:14px">${st.sales ? (r.mode === 'ticketing' ? `Relevé du mois : votre billetterie a encaissé, elle garde votre part (${eur(st.cut)}) et reverse ${eur(st.lc)} à Last Chance.` : `Relevé du mois : votre part (${eur(st.cut)}) vous est versée par virement après le concert.`) : 'Le relevé du mois apparaît ici après la première revente.'}</p>
+    <fieldset class="rules"><legend>Qui encaisse l'argent ?</legend>
+      <label class="toggle"><input type="radio" name="pay-mode" id="mode-ticketing" value="ticketing" ${r.mode === 'ticketing' ? 'checked' : ''}> Votre billetterie (recommandé) : acheteur ${feeTxt(PRICING.ticketing.bp, PRICING.ticketing.bf)}, vendeur ${feeTxt(PRICING.ticketing.sp, PRICING.ticketing.sf)}</label>
+      <label class="toggle"><input type="radio" name="pay-mode" id="mode-direct" value="direct" ${r.mode === 'direct' ? 'checked' : ''}> Last Chance, via Stripe : acheteur ${feeTxt(PRICING.direct.bp, PRICING.direct.bf)}, vendeur ${feeTxt(PRICING.direct.sp, PRICING.direct.sf)}, dès ${eur(PRICING.direct.min)}</label>
+    </fieldset>
     <fieldset class="rules"><legend>Vos règles de revente</legend>
       <label class="toggle"><input type="checkbox" id="rule-open" data-rule="open" ${r.open ? 'checked' : ''}> Revente ouverte</label>
       <label for="rule-cap"><span>Prix maximum : <b id="cap-v">${capLabel()}</b></span><input type="range" id="rule-cap" min="0" max="50" step="5" value="${r.capPct}" ${r.subsidized ? 'disabled' : ''}></label>
@@ -734,7 +823,7 @@ function render() {
   document.getElementById('panel').innerHTML = panels[S.tab]();
   setTimeout(gain);
   document.getElementById('log').innerHTML = S.log.map((e) => `<li class="${e.kind}"><b>${esc(e.who)}</b><span>${esc(e.text)}</span></li>`).join('');
-  if (focused && focused.startsWith('rule-')) document.getElementById(focused)?.focus();
+  if (focused && /^(rule|mode)-/.test(focused)) document.getElementById(focused)?.focus();
 }
 
 function gain() {
@@ -743,6 +832,7 @@ function gain() {
   const t = S.db[S.checked], p = Math.round(parseFloat(i.value.replace(',', '.')) * 100);
   if (!(p > 0)) { g.textContent = ''; return; }
   if (p > capOf(t)) { g.className = 'gain bad'; g.textContent = `Au-dessus du maximum autorisé (${eur(capOf(t))})`; return; }
+  if (p < grid().min) { g.className = 'gain bad'; g.textContent = `En dessous du minimum (${eur(grid().min)})`; return; }
   const net = fees(p).net, d = net - t.face;
   g.className = 'gain';
   g.textContent = `Tu touches ${eur(net)}` + (d > 0 ? ` · bénéfice +${eur(d)}` : d < 0 ? ` · ${eur(d)} par rapport au prix payé` : '');
@@ -770,6 +860,7 @@ function publish() {
   const t = S.db[S.checked];
   const price = Math.round(parseFloat(document.getElementById('price').value.replace(',', '.')) * 100);
   if (!(price >= 100)) { add('Plateforme', 'Prix invalide.', 'bad'); return render(); }
+  if (price < grid().min) { add('Plateforme', `${eur(price)} refusé : quand Last Chance encaisse, une place se revend au moins ${eur(grid().min)} pour couvrir les frais bancaires.`, 'bad'); render(); return gain(); }
   if (price > capOf(t)) { S.stats.price++; add('Anti-spéculation', `${eur(price)} refusé : maximum ${eur(capOf(t))}, soit le ${capLabel()} (prix fourni par la billetterie, pas par le vendeur).`, 'bad'); render(); return gain(); }
   t.status = 'locked';
   S.listing = { code: S.checked, price, slug: Math.random().toString(36).slice(2, 9) };
@@ -781,8 +872,9 @@ function publish() {
 function buy() {
   S.outage = document.getElementById('outage').checked;
   const l = S.listing, f = fees(l.price);
-  const o = S.order = { status: 'run', steps: [{ text: `${eur(f.total)} bloqués sur la carte (pas encaissés)`, st: 'done' }, { text: 'La billetterie annule l\'ancien billet et en émet un nouveau', st: 'run' }] };
-  add('Paiement', `Empreinte de ${eur(f.total)} : argent bloqué.`, 'ok');
+  const payWho = isTicketing() ? 'Billetterie' : 'Paiement';
+  const o = S.order = { status: 'run', steps: [{ text: isTicketing() ? `${eur(f.total)} bloqués par la billetterie de ${EVENT.org} (pas encaissés)` : `${eur(f.total)} bloqués sur la carte via Stripe (pas encaissés)`, st: 'done' }, { text: 'La billetterie annule l\'ancien billet et en émet un nouveau', st: 'run' }] };
+  add(payWho, `Empreinte de ${eur(f.total)} : argent bloqué.`, 'ok');
   render();
   const step = (i) => setTimeout(() => {
     if (S.order !== o) return;
@@ -792,7 +884,7 @@ function buy() {
       o.steps[1].st = 'fail';
       o.steps.push({ text: 'Empreinte annulée : acheteur non débité', st: 'done' });
       o.status = 'fail';
-      add('Paiement', 'Empreinte annulée. Annonce suspendue pour vérification.', 'bad');
+      add(payWho, 'Empreinte annulée. Annonce suspendue pour vérification.', 'bad');
       return render();
     }
     const t = S.db[l.code];
@@ -801,11 +893,13 @@ function buy() {
     S.db[newCode] = { ...t, holder: BUYER, status: 'valid' };
     o.newCode = newCode;
     o.steps[1].st = 'done';
-    o.steps.push({ text: `Nouveau billet ${newCode} au nom de ${BUYER}`, st: 'done' }, { text: 'Paiement encaissé, vendeur payé sous 24 h', st: 'done' });
+    o.steps.push({ text: `Nouveau billet ${newCode} au nom de ${BUYER}`, st: 'done' }, { text: isTicketing() ? `Paiement encaissé par ${EVENT.org}, vendeur remboursé de ${eur(f.net)} sur sa carte` : `Paiement encaissé, vendeur payé ${eur(f.net)} le lendemain du concert`, st: 'done' });
     o.status = 'done';
-    S.stats.sales++; S.stats.cut += f.o;
+    S.stats.sales++; S.stats.cut += f.o; S.stats.lc += f.platform;
     add('Billetterie', `${l.code} annulé. ${newCode} émis au nom de ${BUYER}.`, 'ok');
-    add('Paiement', `Encaissé. Versements prévus : vendeur ${eur(f.net)}, organisateur ${eur(f.o)}.`, 'ok');
+    add(payWho, isTicketing()
+      ? `Encaissé par la billetterie. Vendeur remboursé de ${eur(f.net)}. Organisateur : ${eur(f.o)} gardés. Last Chance : ${eur(f.platform)} sur le relevé du mois.`
+      : `Encaissé par Last Chance. Versements après le concert : vendeur ${eur(f.net)}, organisateur ${eur(f.o)}.`, 'ok');
     render();
   }, 1100);
   step(1);
@@ -833,7 +927,19 @@ function calc() {
   const volume = sales * price;
   document.getElementById('r-sales').textContent = fmt(sales);
   document.getElementById('r-volume').textContent = `${fmt(volume)} €`;
-  document.getElementById('r-you').textContent = `${fmt(volume * 0.10 * 0.30)} €`;
+  const pct = (PRICING.ticketing.bp + PRICING.ticketing.sp) / 100;
+  document.getElementById('r-you').textContent = `${fmt(volume * pct / (1 + VAT / 100) * ORG_SHARE / 100)} €`;
+}
+
+function tarifs() {
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  set('g-t-b', feeTxt(PRICING.ticketing.bp, PRICING.ticketing.bf)); set('g-t-s', feeTxt(PRICING.ticketing.sp, PRICING.ticketing.sf)); set('g-t-min', `dès ${eur(PRICING.ticketing.min)}`);
+  set('g-d-b', feeTxt(PRICING.direct.bp, PRICING.direct.bf)); set('g-d-s', feeTxt(PRICING.direct.sp, PRICING.direct.sf)); set('g-d-min', `dès ${eur(PRICING.direct.min)}`);
+  const t = feesFor(4500, 'ticketing'), d = feesFor(4500, 'direct');
+  const row = (label, a, b, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${eur(a)}</td><td>${eur(b)}</td></tr>`;
+  document.getElementById('tarif-ex').innerHTML =
+    row('L\'acheteur paie', t.total, d.total) + row('Le vendeur reçoit', t.net, d.net) +
+    row('Vous touchez', t.o, d.o, 'you') + row('Last Chance garde (TVA et frais bancaires à sa charge)', t.platform, d.platform);
 }
 
 const ACCT = {
@@ -870,6 +976,11 @@ document.addEventListener('change', (e) => {
   const id = e.target.id;
   if (id === 'rule-cap') { add('Organisateur', `Prix maximum réglé sur : ${capLabel()}. S'applique aux nouvelles annonces.`, 'ok'); render(); }
   if (id === 'rule-open') { S.rules.open = e.target.checked; add('Organisateur', S.rules.open ? 'Revente rouverte.' : 'Revente fermée : plus aucune nouvelle annonce.', S.rules.open ? 'ok' : ''); render(); }
+  if (e.target.name === 'pay-mode') {
+    S.rules.mode = e.target.value;
+    add('Organisateur', isTicketing() ? 'Paiement par votre billetterie : l\'argent ne passe pas par Last Chance.' : 'Paiement par Last Chance (Stripe) : votre part vous est versée par virement.', 'ok');
+    return render();
+  }
   if (id === 'rule-sub') { S.rules.subsidized = e.target.checked; add('Organisateur', S.rules.subsidized ? 'Événement subventionné : revente au prix d\'origine maximum.' : `Prix maximum : ${capLabel()}.`, 'ok'); render(); }
 });
 document.addEventListener('keydown', (e) => {
@@ -882,6 +993,7 @@ hero();
 reset();
 render();
 calc();
+tarifs();
 }
 </script>
 </body>
