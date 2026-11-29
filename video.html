@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Chance — la vidéo</title>
+<meta name="description" content="Last Chance, la revente officielle de places de concert, en 30 secondes.">
+<meta property="og:title" content="Last Chance — la vidéo">
+<meta property="og:description" content="La revente officielle de places de concert, sans faux billets, en 30 secondes.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://sissokosoumankoro02-byte.github.io/LastChance/media/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a7d4f%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 fill=%22none%22 stroke=%22white%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+  :root { --green: #0a7d4f; --lime: #30d158; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b0b0c; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+  main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 18px 48px; gap: 26px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--green); display: flex; align-items: center; justify-content: center; }
+  h1 { margin: 0; text-align: center; font-size: clamp(26px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; max-width: 900px; }
+  h1 span { color: var(--lime); }
+  video { width: min(1100px, 100%); aspect-ratio: 16 / 9; border-radius: 18px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  a.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; padding: 15px 24px; border-radius: 999px; }
+  a.primary { background: #fff; color: #0b0b0c; }
+  a.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+  .contact { color: rgba(255,255,255,.65); font-size: 15px; text-align: center; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M16 33l10.5 10.5L48 21" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Last Chance</div>
+  <h1>La revente officielle de vos places, <span>sans faux billets</span>.</h1>
+  <video src="media/last-chance.mp4" poster="media/poster.jpg" controls playsinline preload="metadata"></video>
+  <div class="actions">
+    <a class="btn primary" href="./">Essayer la démo interactive</a>
+    <a class="btn ghost" href="tel:+33752576241">Appeler Soumankoro</a>
+  </div>
+  <div class="contact">Soumankoro · 07 52 57 62 41</div>
+</main>
+</body>
+</html>
