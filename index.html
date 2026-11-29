@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://sissokosoumankoro02-byte.github.io/LastChance/media/poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a7d4f%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 fill=%22none%22 stroke=%22white%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preload" href="media/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('motion');</script>
 <style>
 /* Polices hébergées ici : aucune donnée de visiteur n'est envoyée à un tiers */
 @font-face{font-family:Archivo;font-weight:500;font-display:swap;src:url(media/fonts/archivo-500.woff2) format("woff2")}
@@ -82,7 +83,8 @@ a{color:inherit}
 .band .st{color:#fff}
 .band .intro{color:#bdbdb6}
 .probs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.probs div{border-top:2px solid #ff6b6b;padding-top:16px}
+.probs div{position:relative;padding-top:16px}
+.probs div::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#ff6b6b;transform-origin:left center}
 .probs h3{font:700 20px/1.2 Archivo,sans-serif;margin:0 0 8px;color:#fff}
 .probs p{margin:0;color:#c9c9c2;font-size:15px}
 
@@ -308,6 +310,33 @@ dialog ul,dialog ol{padding-left:1.2em;margin:0 0 10px}
 dialog .x{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
 dialog .x:focus-visible{outline:2px solid var(--ok)}
 
+/* ---------- Mouvement au défilement ----------
+   Un seul vocabulaire, celui du billet : les pointillés se tracent, les coches se tamponnent, les montants défilent.
+   Tout est désactivé quand l'appareil demande moins d'animations (la classe .motion n'est alors pas posée). */
+/* Titres : le texte monte et se dévoile (le masque est sur un span intérieur, le titre lui-même reste observable) */
+.motion .st .st-i{display:block;clip-path:inset(-10% -4% 100% -4%);transform:translateY(.3em);transition:clip-path .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+.motion .st.in .st-i{clip-path:inset(-10% -4% -25% -4%);transform:none}
+.motion .probs div::before{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 130ms)}
+.motion .probs div h3,.motion .probs div p{opacity:0;transition:opacity .6s ease calc(var(--i,0) * 130ms + 250ms)}
+.motion .probs.in div::before{transform:none}
+.motion .probs.in div h3,.motion .probs.in div p{opacity:1}
+.motion .flow::after{content:"";position:absolute;left:20px;right:20px;top:20px;border-top:2px dashed var(--ok);clip-path:inset(-2px calc((1 - var(--p,0)) * 100%) -2px 0);z-index:0;pointer-events:none}
+.motion .flow .n{z-index:1;transition:background .3s,border-color .3s,color .3s}
+.motion .flow li:last-child .n{background:var(--bg);border-color:var(--ink);color:var(--ink)}
+.motion .flow .n.on,.motion .flow li:last-child .n.on{background:var(--ok);border-color:var(--ok);color:#fff;animation:punch .42s ease-out}
+@keyframes punch{0%{transform:scale(.82)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.motion .checks .ck{transform:scale(0) rotate(-25deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * 90ms)}
+.motion .checks.in .ck{transform:none}
+.motion .slist dt::before{display:inline-block;transform:scale(0) rotate(-25deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * 90ms)}
+.motion .slist.in dt::before{transform:none}
+.motion .wprev .widget .tag{opacity:0;transform:scale(1.6) rotate(-8deg);transition:opacity .25s ease .35s,transform .45s cubic-bezier(.3,1.4,.5,1) .35s}
+.motion .wprev.in .widget .tag{opacity:1;transform:none}
+.motion .mode.rec{transition:box-shadow .6s ease .2s,border-color .6s ease .2s;border-color:var(--line);box-shadow:none}
+.motion .modes.in .mode.rec{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+@media(max-width:640px){
+  .motion .flow::after{left:20px;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed var(--ok);clip-path:inset(0 -2px calc((1 - var(--p,0)) * 100%) -2px)}
+}
+
 /* ---------- Écrans plus petits ---------- */
 @media(max-width:1000px){.probs{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}
 @media(max-width:860px){
@@ -516,7 +545,7 @@ dialog .x:focus-visible{outline:2px solid var(--ok)}
           <div class="sinfo">Paris La Défense Arena, samedi 19 juin 2027</div>
           <div class="widget">
             <span class="tag ok">✓ Revente officielle</span>
-            <p><b>14 places disponibles</b>, à partir de 62 €</p>
+            <p><b><span data-count="14">14</span> places disponibles</b>, à partir de 62 €</p>
             <a class="btn sm" href="#demo">Voir les places</a>
           </div>
         </div>
@@ -916,6 +945,17 @@ function scan(code) {
   render();
 }
 
+// Valeur affichée qui glisse vers la nouvelle (sans animation si l'appareil la refuse)
+const shown = {};
+function setNum(id, to, fmtFn) {
+  const el = document.getElementById(id), from = shown[id];
+  shown[id] = to;
+  if (from === undefined || !document.documentElement.classList.contains('motion')) { el.textContent = fmtFn(to); return; }
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 320); el.textContent = fmtFn(k < 1 ? from + (to - from) * (1 - Math.pow(1 - k, 3)) : to); if (k < 1 && shown[id] === to) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
 // Calculateur pour l'organisateur
 const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
 function calc() {
@@ -925,10 +965,10 @@ function calc() {
   document.getElementById('c-rate-v').textContent = `${rate} %`;
   const sales = Math.round(places * rate / 100);
   const volume = sales * price;
-  document.getElementById('r-sales').textContent = fmt(sales);
-  document.getElementById('r-volume').textContent = `${fmt(volume)} €`;
+  setNum('r-sales', sales, (x) => fmt(x));
+  setNum('r-volume', volume, (x) => `${fmt(x)} €`);
   const pct = (PRICING.ticketing.bp + PRICING.ticketing.sp) / 100;
-  document.getElementById('r-you').textContent = `${fmt(volume * pct / (1 + VAT / 100) * ORG_SHARE / 100)} €`;
+  setNum('r-you', volume * pct / (1 + VAT / 100) * ORG_SHARE / 100, (x) => `${fmt(x)} €`);
 }
 
 function tarifs() {
@@ -994,6 +1034,60 @@ reset();
 render();
 calc();
 tarifs();
+// Si quoi que ce soit échoue, on retire le mouvement : tout le contenu reste visible
+try { motion(); } catch (err) { document.documentElement.classList.remove('motion'); }
+
+// ---------- Mouvement au défilement ----------
+function motion() {
+  if (!document.documentElement.classList.contains('motion')) return;
+  const ease = (k) => 1 - Math.pow(1 - k, 3);
+  // Compteur : de « from » à « to » en quelques centaines de millisecondes, la dernière valeur est exacte
+  const count = (el, from, to, fmtFn, dur) => {
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmtFn(k < 1 ? from + (to - from) * ease(k) : to); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  document.querySelectorAll('.st').forEach((h) => { h.innerHTML = `<span class="st-i">${h.innerHTML}</span>`; });
+  // Décalage en cascade pour les éléments d'une même liste
+  document.querySelectorAll('.probs, .checks, .slist').forEach((list) => [...list.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  // Montants de l'exemple à 45 € : ils partent de zéro
+  const cells = [...document.querySelectorAll('#tarif-ex td:not(:first-child)')].map((td) => ({ td, v: Math.round(parseFloat(td.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) * 100) }));
+  cells.forEach((c) => { c.td.textContent = eur(0); });
+
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('in');
+    io.unobserve(el);
+    if (el.classList.contains('extab')) cells.forEach((c, i) => setTimeout(() => count(c.td, 0, c.v, (x) => eur(Math.round(x)), 900), i * 60));
+    if (el.classList.contains('wprev')) el.querySelectorAll('[data-count]').forEach((n) => count(n, 0, Number(n.dataset.count), (x) => String(Math.round(x)), 1100));
+  }), { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.st, .probs, .checks, .slist, .extab, .wprev, .modes').forEach((el) => io.observe(el));
+
+  // Pointillés du parcours et de la feuille de route : ils se tracent au fil du défilement, chaque étape atteinte est validée
+  const flows = [...document.querySelectorAll('.flow')];
+  const narrow = window.matchMedia('(max-width: 640px)');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    flows.forEach((f) => {
+      const r = f.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (r.height + vh * 0.3)));
+      f.style.setProperty('--p', p.toFixed(3));
+      const len = narrow.matches ? r.height - 40 : r.width - 40;
+      f.querySelectorAll('.n').forEach((n) => {
+        const b = n.getBoundingClientRect();
+        const pos = narrow.matches ? b.top - r.top - 20 : b.left - r.left - 20;
+        n.classList.toggle('on', p * len >= pos - 2);
+      });
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+}
 }
 </script>
 </body>
