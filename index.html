@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo Last Chance</title>
+<meta name="description" content="Last Chance, la revente officielle de places de concert : démo du parcours vendeur, acheteur et contrôle à l'entrée.">
+<meta property="og:title" content="Démo Last Chance">
+<meta property="og:description" content="La revente officielle de places de concert, sans faux billets.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a7d4f%22/%3E%3Cpath d=%22M18 33l9 9 19-20%22 fill=%22none%22 stroke=%22white%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product demo: clear, confident, a little stagey
+   IDEA a real concert ticket that gets checked, locked, voided and reissued
+   PICTURE the ticket itself, large, with stamps; the reissued twin appears beside it
+   COLOUR white / night ink, ink #111, verified green #0a7d4f (the brand's check), void red #c0262d
+   TYPE Archivo 800 for ticket + titles, Inter for UI, JetBrains Mono for codes
+   LAYOUT laptop: ticket stage left, control panel right, log under panel; phone: title, stage, panel, log */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f0e);--ink:light-dark(#111111,#f2f2ee);--muted:light-dark(#62625e,#a3a39c);--line:light-dark(#e4e4df,#2a2d2b);--paper:light-dark(#fbfaf5,#1a1c1b);--panel:light-dark(#f4f4ef,#151716);--ok:light-dark(#0a7d4f,#2fbf80);--okbg:light-dark(#e5f5ec,#10291e);--bad:light-dark(#c0262d,#ff6b6b);--badbg:light-dark(#fdecec,#2e1414);--btn:light-dark(#111,#f2f2ee);--btnink:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:#111;color:#fff}
+.logo{font:800 19px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.chk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0a7d4f;color:#fff;font-size:14px}
+.top small{color:#bdbdb6;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:420px;display:flex;flex-direction:column;justify-content:center;gap:18px;position:sticky;top:16px}
+.tickets{display:grid;gap:16px}
+.tickets.two{grid-template-columns:minmax(0,1fr)}
+.tk{position:relative;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden;transition:transform .5s,opacity .5s;box-shadow:0 10px 0 -4px color-mix(in srgb,var(--ink) 12%,transparent)}
+.tk.void{opacity:.55;transform:rotate(-2deg) scale(.97)}
+.tk.new{animation:pop .55s ease-out}
+@keyframes pop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.tk .main{padding:18px 18px 16px}
+.tk .evt{font:800 clamp(20px,2.4vw,27px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.tk .where{color:var(--muted);font-size:13px;margin-bottom:14px}
+.tk dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.tk dt{color:var(--muted)}.tk dd{margin:0;font-weight:600}
+.tk .stub{border-left:2px dashed var(--ink);padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:clamp(110px,14vw,150px);position:relative}
+.tk .stub::before,.tk .stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:1.5px solid var(--ink)}
+.tk .stub::before{top:-12px}.tk .stub::after{bottom:-12px}
+.qr{width:100%;aspect-ratio:1;max-width:110px}
+.qr rect{fill:var(--ink)}
+.code{font:700 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.04em;text-align:center;overflow-wrap:anywhere}
+.tk.stamped .main{padding-bottom:64px}
+.stamp{position:absolute;right:calc(clamp(110px,14vw,150px) + 16px);bottom:16px;transform:rotate(-8deg);border:3px solid currentColor;border-radius:10px;padding:6px 12px;font:800 clamp(15px,2vw,20px)/1 Archivo,sans-serif;letter-spacing:.02em;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.stamp.ok{color:var(--ok)}.stamp.bad{color:var(--bad)}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.n{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.caption{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.panel{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;text-align:center;padding:14px 6px;font-weight:600;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;min-height:44px;box-sizing:border-box}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ok)}
+.tabs button:focus-visible{outline:2px solid var(--ok);outline-offset:-4px}
+.body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.body h2{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.body p{margin:0}
+.muted{color:var(--muted)}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input[type=text]{font:500 16px "JetBrains Mono",monospace;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input[type=text]:focus{outline:2px solid var(--ok);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:13px;min-height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
+.chips button:hover{border-color:var(--ink)}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--btn);color:var(--btnink);font:600 16px Inter,sans-serif;padding:14px 18px;min-height:48px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.gain{margin:0;font-weight:600;color:var(--ok)}.gain.bad{color:var(--bad)}
+.msg{border-radius:12px;padding:12px 14px;font-size:15px}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}
+.share{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.share .pv{background:var(--okbg);color:var(--ok);padding:12px 14px;font:700 15px Archivo,sans-serif}
+.share .u{padding:10px 14px;font:500 13px "JetBrains Mono",monospace;overflow-wrap:anywhere;color:var(--muted)}
+.sum{width:100%;border-collapse:collapse;font-size:15px}
+.sum td{padding:5px 0}.sum td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum tr.t td{border-top:1px solid var(--line);font-weight:700;padding-top:9px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.steps li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.fail .dot{background:var(--bad);border-color:var(--bad);color:#fff}
+.steps li.run .dot{border-color:var(--ok);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toggle{display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:500}
+.toggle input{width:22px;height:22px;accent-color:var(--bad)}
+.split{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--ok)}
+.bar i.o{background:color-mix(in srgb,var(--ok) 55%,var(--bg))}.bar i.p{background:var(--line)}
+.bar b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.gate{border-radius:16px;padding:18px;text-align:center;font:800 20px/1.25 Archivo,sans-serif}
+.gate.ok{background:var(--okbg);color:var(--ok)}.gate.bad{background:var(--badbg);color:var(--bad)}
+.gate small{display:block;font:500 14px Inter,sans-serif;margin-top:4px}
+.log{margin-top:18px}
+.log h3{font:700 15px Inter,sans-serif;margin:0 0 8px}
+.log ol{list-style:none;margin:0;padding:0;font-size:13px;display:grid;gap:6px;max-height:280px;overflow:auto}
+.log li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;padding:6px 10px;border-radius:8px;background:var(--panel)}
+.log li b{font-weight:600}
+.log li.ok b{color:var(--ok)}.log li.bad b{color:var(--bad)}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:70ch}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;min-height:0}}
+@media(max-width:600px){.tickets.two{grid-template-columns:minmax(0,1fr)}.tk.void{transform:none}.top small{display:none}.bar{grid-template-columns:7em minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){.tk,.tk.new,.steps li.run .dot{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo"><span class="chk">✓</span> Last Chance</span><small>Simulation · aucun paiement réel</small></header>
+<main class="wrap">
+<h1>Teste une revente de A à Z</h1>
+<p class="lede">Tu joues le vendeur, puis l'acheteur, puis le contrôleur à l'entrée. Le vendeur choisit son prix et peut faire un bénéfice, dans la limite fixée par l'organisateur. Essaie aussi de tricher : faux billet, prix abusif, double vente, panne de la billetterie.</p>
+<div class="grid">
+  <section class="stage" id="stage" aria-live="polite"></section>
+  <div>
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-sell" data-tab="sell">1 · Vendre</button>
+        <button role="tab" id="t-buy" data-tab="buy">2 · Acheter</button>
+        <button role="tab" id="t-door" data-tab="door">3 · Entrée</button>
+      </div>
+      <div class="body" id="panel"></div>
+    </section>
+    <section class="log"><h3>Ce que fait le système</h3><ol id="log"></ol></section>
+  </div>
+</div>
+<p class="foot">Billets, noms et montants d'exemple. Le vrai système fait exactement ces étapes : vérification et blocage chez l'organisateur, paiement bloqué puis encaissé après la réémission, versements automatiques. Frais d'exemple : 5 % acheteur, 5 % vendeur, 30 % des frais pour l'organisateur. Plafond d'exemple : prix d'origine +20 %, chaque organisateur choisit le sien (de 0 à +50 %). Pour un événement subventionné par l'État ou une collectivité, la loi impose le prix d'origine maximum.</p>
+</main>
+<script>
+{
+const EVENT = { name: 'Paris Rap Live 2027', where: 'Paris La Défense Arena · sam. 19 juin 2027 · 20 h', org: 'Paris Rap Live' };
+const BUYER = 'Moussa Diallo';
+const CAP = 120; // plafond fixé par l'organisateur : prix d'origine +20 %
+const capOf = (t) => Math.floor(t.face * CAP / 100);
+const SEED = () => ({
+  'RAP2027-0003': { cat: 'Gradin', seat: 'Bloc C · Rang 4 · Pl. 12', face: 6200, holder: 'Karim Benali', status: 'valid' },
+  'RAP2027-0004': { cat: 'Carré Or', seat: 'Placement libre', face: 9900, holder: 'Léa Martin', status: 'valid' },
+});
+let S;
+const reset = () => {
+  S = { tab: 'sell', db: SEED(), fake: 0, blocked: false, checked: null, listing: null, order: null, outage: false, gate: null, log: [] };
+  S.focus = 'RAP2027-0003';
+  add('Billetterie', 'Billets du vendeur émis par l\'organisateur : RAP2027-0003, RAP2027-0004.', '');
+};
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = (c) => (c / 100).toFixed(2).replace('.', ',') + ' €';
+const norm = (c) => String(c || '').replace(/\s+/g, '').toUpperCase();
+const fees = (p) => { const b = Math.round(p * .05), s = Math.round(p * .05), o = Math.round((b + s) * .3); return { b, s, o, total: p + b, net: p - s, platform: b + s - o }; };
+function add(who, text, kind) { S.log.unshift({ who, text, kind }); }
+
+function qr(code) {
+  let s = [...code].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 2147483647, 7) || 1;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const N = 21, cells = [];
+  const finder = (x, y) => (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let on;
+    if (finder(x, y)) { const fx = x >= N - 7 ? x - (N - 7) : x, fy = y >= N - 7 ? y - (N - 7) : y; on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx > 1 && fx < 5 && fy > 1 && fy < 5); }
+    else on = rnd() > .52;
+    if (on) cells.push(`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`);
+  }
+  return `<svg class="qr" viewBox="-1 -1 23 23" role="img" aria-label="QR code du billet">${cells.join('')}</svg>`;
+}
+
+function ticket(code, t, opts = {}) {
+  return `<article class="tk${opts.void ? ' void' : ''}${opts.isNew ? ' new' : ''}${opts.stamp ? ' stamped' : ''}">
+    <div class="main"><p class="evt">${esc(EVENT.name)}</p><div class="where">${esc(EVENT.where)}</div>
+      <dl><dt>Catégorie</dt><dd>${esc(t.cat)}</dd><dt>Place</dt><dd>${esc(t.seat)}</dd><dt>Titulaire</dt><dd>${esc(t.holder)}</dd><dt>Prix</dt><dd>${eur(t.face)}</dd></dl></div>
+    <div class="stub">${qr(code)}<div class="code">${esc(code)}</div></div>
+    ${opts.stamp ? `<span class="stamp ${opts.stamp[1]}">${opts.stamp[0]}</span>` : ''}</article>`;
+}
+
+function stage() {
+  const el = document.getElementById('stage');
+  const o = S.order, l = S.listing;
+  if (o && o.status === 'done') {
+    const old = S.db[l.code], fresh = S.db[o.newCode];
+    el.innerHTML = `<div class="tickets two">${ticket(l.code, old, { void: true, stamp: ['ANNULÉ', 'bad'] })}${ticket(o.newCode, fresh, { isNew: !o.shown, stamp: ['À TON NOM', 'ok'] })}</div>
+      <div class="caption"><span class="tag bad">Ancien code désactivé</span><span class="tag ok">✓ Nouveau billet émis par ${esc(EVENT.org)}</span></div>`;
+    o.shown = true;
+    return;
+  }
+  const code = l ? l.code : S.checked ? S.checked : S.focus;
+  const t = S.db[code];
+  let stamp = null, cap = '<span class="tag n">Billet du vendeur, pas encore en vente</span>';
+  if (l && o && o.status === 'fail') { stamp = ['SUSPENDU', 'bad']; cap = '<span class="tag bad">Vente interrompue · acheteur non débité</span>'; }
+  else if (l) { stamp = ['VÉRIFIÉ', 'ok']; cap = `<span class="tag ok">✓ Authentifié par ${esc(EVENT.org)}</span><span class="tag n">En vente à ${eur(l.price)}${l.price > t.face ? ` (+${Math.round((l.price / t.face - 1) * 100)} %)` : ''}</span><span class="tag n">Bloqué pendant la revente</span>${o && o.status === 'run' ? '<span class="tag n">Argent de l\'acheteur bloqué</span>' : ''}`; }
+  else if (S.checked) { cap = `<span class="tag ok">✓ Reconnu par la billetterie</span><span class="tag n">Revente jusqu'à ${eur(capOf(t))} (+${CAP - 100} %)</span>`; }
+  el.innerHTML = `<div class="tickets">${ticket(code, t, { stamp })}</div><div class="caption">${cap}</div>`;
+}
+
+function sellPanel() {
+  if (S.blocked) return `<h2>Compte suspendu</h2><div class="msg bad">3 numéros de billet inconnus de l'organisateur : le compte est bloqué automatiquement. Les arnaqueurs ne peuvent pas insister.</div><button class="btn ghost" data-act="reset">Recommencer la démo</button>`;
+  if (S.listing) {
+    const l = S.listing;
+    return `<h2>Annonce publiée</h2><p class="muted">Le vendeur partage ce lien sur ses réseaux. L'aperçu prouve que la place est vraie.</p>
+      <div class="share"><div class="pv">✓ Place vérifiée : ${esc(EVENT.name)}</div><div class="u">lastchance.fr/l/${esc(l.slug)} · ${esc(S.db[l.code].cat)} à ${eur(l.price)}</div></div>
+      <button class="btn ghost" data-act="dup">Essayer de revendre le même billet une 2e fois</button>
+      <button class="btn" data-act="go-buy">Passer côté acheteur →</button>`;
+  }
+  if (S.checked) {
+    const t = S.db[S.checked];
+    return `<h2>Choisis ton prix</h2><div class="msg ok">Billet reconnu par ${esc(EVENT.org)}. Prix d'origine (donné par la billetterie) : ${eur(t.face)}. L'organisateur autorise jusqu'à +${CAP - 100} % : ${eur(capOf(t))} maximum.</div>
+      <label for="price">Prix de vente (€)<input type="text" id="price" inputmode="decimal" value="${(Math.round(t.face * 1.1) / 100).toFixed(2).replace('.', ',')}"></label>
+      <p class="gain" id="gain"></p>
+      <div class="chips"><button data-price="${t.face}">Prix d'origine</button><button data-price="${Math.round(t.face * 1.1)}">+10 %</button><button data-price="${capOf(t)}">Maximum (+${CAP - 100} %)</button><button data-price="${t.face * 2}">Le double (refusé)</button></div>
+      <button class="btn" data-act="publish">Publier l'annonce</button>`;
+  }
+  return `<h2>Revendre un billet</h2><p class="muted">Saisis le numéro sous le QR code. Il est vérifié en direct dans la billetterie de l'organisateur.</p>
+    <label for="code">Numéro du billet<input type="text" id="code" autocomplete="off" value="RAP2027-0003"></label>
+    <div class="chips"><button data-code="RAP2027-0003">RAP2027-0003 · vrai</button><button data-code="RAP2027-0004">RAP2027-0004 · vrai</button><button data-code="FAUX-${1000 + S.fake * 37}">Un faux billet</button></div>
+    ${S.fake ? `<div class="msg bad">Billet inconnu de l'organisateur. Tentative ${S.fake}/3 avant blocage du compte.</div>` : ''}
+    <button class="btn" data-act="check">Vérifier mon billet</button>`;
+}
+
+function buyPanel() {
+  const l = S.listing, o = S.order;
+  if (!l) return `<h2>Rien à acheter</h2><p class="muted">Mets d'abord un billet en vente à l'étape 1.</p><button class="btn ghost" data-tab="sell">← Vendre un billet</button>`;
+  const f = fees(l.price);
+  const sum = `<table class="sum"><tr><td>Prix</td><td>${eur(l.price)}</td></tr><tr><td>Frais de service</td><td>${eur(f.b)}</td></tr><tr class="t"><td>Total</td><td>${eur(f.total)}</td></tr></table>`;
+  if (!o || o.status === 'fail' && o.retry) {
+    return `<h2>Acheter cette place</h2><p class="muted">${esc(BUYER)} a cliqué sur le lien du vendeur.</p>${sum}
+      <label class="toggle"><input type="checkbox" id="outage" ${S.outage ? 'checked' : ''}> Simuler une panne de la billetterie</label>
+      <button class="btn" data-act="buy">Payer ${eur(f.total)}</button><p class="muted" style="font-size:14px">L'argent est bloqué, pas encaissé, tant que le nouveau billet n'est pas émis.</p>`;
+  }
+  const steps = o.steps.map((s) => `<li class="${s.st}"><span class="dot">${s.st === 'done' ? '✓' : s.st === 'fail' ? '✕' : ''}</span><span>${esc(s.text)}</span></li>`).join('');
+  if (o.status === 'run') return `<h2>Achat en cours</h2><ol class="steps">${steps}</ol>`;
+  if (o.status === 'fail') return `<h2>Achat annulé</h2><ol class="steps">${steps}</ol><div class="msg bad">La billetterie n'a pas pu émettre le billet : l'empreinte est annulée, ${esc(BUYER.split(' ')[0])} n'est pas débité.</div><button class="btn ghost" data-act="reset">Recommencer la démo</button>`;
+  const max = f.total;
+  const bar = (label, v, cls) => `<div class="bar"><span>${label}</span><i class="${cls}" style="width:${Math.max(3, v / max * 100)}%"></i><b>${eur(v)}</b></div>`;
+  return `<h2>Billet émis</h2><ol class="steps">${steps}</ol>
+    <p class="muted">Où vont les ${eur(f.total)} payés :</p>
+    <div class="split">${bar('Vendeur', f.net, '')}${bar('Organisateur', f.o, 'o')}${bar('Plateforme', f.platform, 'p')}</div>
+    <button class="btn" data-tab="door">Aller à l'entrée du concert →</button>`;
+}
+
+function doorPanel() {
+  const o = S.order;
+  const done = o && o.status === 'done';
+  const g = S.gate;
+  return `<h2>Contrôle à l'entrée</h2><p class="muted">Scanne les billets comme le ferait l'appli de contrôle de l'organisateur.</p>
+    <div class="row">${done ? `<button class="btn ghost" data-scan="${esc(S.listing.code)}">Ancien billet du vendeur</button><button class="btn" data-scan="${esc(o.newCode)}">Nouveau billet de ${esc(BUYER.split(' ')[0])}</button>` : `<button class="btn ghost" data-scan="RAP2027-0003">RAP2027-0003</button>`}<button class="btn ghost" data-scan="FAUX-77821">Faux billet (capture d'écran)</button></div>
+    ${!done ? '<p class="muted" style="font-size:14px">Termine un achat à l\'étape 2 pour voir l\'ancien billet refusé.</p>' : ''}
+    ${g ? `<div class="gate ${g.ok ? 'ok' : 'bad'}">${g.ok ? '✓ Entrée validée' : '✕ Refusé'}<small>${esc(g.why)}</small></div>` : ''}`;
+}
+
+function render() {
+  stage();
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
+  document.getElementById('panel').innerHTML = S.tab === 'sell' ? sellPanel() : S.tab === 'buy' ? buyPanel() : doorPanel();
+  setTimeout(gain);
+  document.getElementById('log').innerHTML = S.log.map((e) => `<li class="${e.kind}"><b>${esc(e.who)}</b><span>${esc(e.text)}</span></li>`).join('');
+}
+
+function gain() {
+  const i = document.getElementById('price'), g = document.getElementById('gain');
+  if (!i || !g || !S.checked) return;
+  const t = S.db[S.checked], p = Math.round(parseFloat(i.value.replace(',', '.')) * 100);
+  if (!(p > 0)) { g.textContent = ''; return; }
+  if (p > capOf(t)) { g.className = 'gain bad'; g.textContent = `Au-dessus du maximum autorisé (${eur(capOf(t))})`; return; }
+  const net = fees(p).net, d = net - t.face;
+  g.className = 'gain';
+  g.textContent = `Tu touches ${eur(net)}` + (d > 0 ? ` · bénéfice +${eur(d)}` : d < 0 ? ` · ${eur(d)} par rapport au prix payé` : '');
+}
+
+function check() {
+  const code = norm(document.getElementById('code').value);
+  if (!code) return;
+  add('Plateforme', `Vérification de ${code} auprès de la billetterie…`, '');
+  const t = S.db[code];
+  if (!t) {
+    S.fake++;
+    add('Billetterie', `${code} : code inconnu. Ce billet n'a jamais été émis.`, 'bad');
+    if (S.fake >= 3) { S.blocked = true; add('Anti-fraude', 'Compte suspendu après 3 faux billets.', 'bad'); }
+  } else if (t.status !== 'valid') {
+    add('Billetterie', `${code} : billet ${t.status === 'locked' ? 'déjà en revente' : 'plus valable'}.`, 'bad');
+  } else {
+    S.checked = code; S.focus = code;
+    add('Billetterie', `${code} : billet valable, ${t.cat}, prix d'origine ${eur(t.face)}. Revente autorisée jusqu'à ${eur(capOf(t))}.`, 'ok');
+  }
+  render();
+}
+
+function publish() {
+  const t = S.db[S.checked];
+  const price = Math.round(parseFloat(document.getElementById('price').value.replace(',', '.')) * 100);
+  if (!(price >= 100)) { add('Plateforme', 'Prix invalide.', 'bad'); return render(); }
+  if (price > capOf(t)) { add('Anti-spéculation', `${eur(price)} refusé : maximum ${eur(capOf(t))}, soit le prix d'origine +${CAP - 100} % (prix fourni par la billetterie, pas par le vendeur).`, 'bad'); render(); return gain(); }
+  t.status = 'locked';
+  S.listing = { code: S.checked, price, slug: Math.random().toString(36).slice(2, 9) };
+  add('Billetterie', `${S.checked} bloqué : il ne peut plus être transféré ni vendu ailleurs.`, 'ok');
+  add('Plateforme', `Annonce publiée à ${eur(price)} avec un lien certifié.`, 'ok');
+  render();
+}
+
+function buy() {
+  S.outage = document.getElementById('outage').checked;
+  const l = S.listing, f = fees(l.price);
+  const o = S.order = { status: 'run', steps: [{ text: `${eur(f.total)} bloqués sur la carte (pas encaissés)`, st: 'done' }, { text: 'La billetterie annule l\'ancien billet et en émet un nouveau', st: 'run' }] };
+  add('Paiement', `Empreinte de ${eur(f.total)} : argent bloqué.`, 'ok');
+  render();
+  const step = (i) => setTimeout(() => {
+    if (S.order !== o) return;
+    if (S.outage) {
+      add('Billetterie', `Pas de réponse (essai ${i}/3). Nouvel essai automatique.`, 'bad');
+      if (i < 3) return step(i + 1);
+      o.steps[1].st = 'fail';
+      o.steps.push({ text: 'Empreinte annulée : acheteur non débité', st: 'done' });
+      o.status = 'fail';
+      add('Paiement', 'Empreinte annulée. Annonce suspendue pour vérification.', 'bad');
+      return render();
+    }
+    const t = S.db[l.code];
+    t.status = 'cancelled';
+    const newCode = 'RAP-' + Math.random().toString(16).slice(2, 10).toUpperCase();
+    S.db[newCode] = { ...t, holder: BUYER, status: 'valid' };
+    o.newCode = newCode;
+    o.steps[1].st = 'done';
+    o.steps.push({ text: `Nouveau billet ${newCode} au nom de ${BUYER}`, st: 'done' }, { text: 'Paiement encaissé, vendeur payé sous 24 h', st: 'done' });
+    o.status = 'done';
+    add('Billetterie', `${l.code} annulé. ${newCode} émis au nom de ${BUYER}.`, 'ok');
+    add('Paiement', `Encaissé. Versements prévus : vendeur ${eur(f.net)}, organisateur ${eur(f.o)}.`, 'ok');
+    render();
+  }, 1100);
+  step(1);
+}
+
+function scan(code) {
+  const t = S.db[code];
+  if (!t) S.gate = { ok: false, why: 'Code inconnu de la billetterie : faux billet.' };
+  else if (t.status === 'cancelled') S.gate = { ok: false, why: 'Billet annulé : il a été revendu et remplacé.' };
+  else if (t.status === 'used') S.gate = { ok: false, why: 'Déjà scanné : quelqu\'un est entré avec ce billet.' };
+  else { t.status = 'used'; S.gate = { ok: true, why: `${t.holder} · ${t.cat}` }; }
+  add('Entrée', `${code} : ${S.gate.ok ? 'accepté' : 'refusé'}. ${S.gate.why}`, S.gate.ok ? 'ok' : 'bad');
+  render();
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.tab) { S.tab = b.dataset.tab; S.gate = null; return render(); }
+  if (b.dataset.code) { document.getElementById('code').value = b.dataset.code; return; }
+  if (b.dataset.price) { document.getElementById('price').value = (b.dataset.price / 100).toFixed(2).replace('.', ','); return gain(); }
+  if (b.dataset.scan) return scan(b.dataset.scan);
+  const a = b.dataset.act;
+  if (a === 'check') check();
+  if (a === 'publish') publish();
+  if (a === 'dup') { add('Billetterie', `${S.listing.code} déjà bloqué pour une revente : 2e mise en vente refusée.`, 'bad'); render(); }
+  if (a === 'go-buy') { S.tab = 'buy'; render(); }
+  if (a === 'buy') buy();
+  if (a === 'reset') { reset(); render(); }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'price') gain(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  if (e.target.id === 'code') check();
+  if (e.target.id === 'price') publish();
+});
+
+reset();
+render();
+}
+</script>
+</body>
+</html>
